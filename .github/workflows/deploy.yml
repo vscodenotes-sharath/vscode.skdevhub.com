@@ -20,7 +20,7 @@ concurrency:
 jobs:
   build:
     name: Build and Test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     env:
       NEXT_PUBLIC_BASE_PATH: ""
@@ -39,10 +39,11 @@ jobs:
       - name: Setup npm version
         run: npm install -g npm@11.7.0
 
-      - name: Verify Node.js and npm versions
+      - name: Verify environment
         run: |
           node -v
           npm -v
+          cat /etc/os-release
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -93,7 +94,7 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     environment:
       name: github-pages
