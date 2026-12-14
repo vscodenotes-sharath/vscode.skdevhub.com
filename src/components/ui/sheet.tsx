@@ -1,0 +1,11 @@
+"use client";
+import * as React from "react";
+import * as Dialog from "@radix-ui/react-dialog";
+import { cn } from "@/lib/utils";
+export const Sheet = Dialog.Root;
+export const SheetTrigger = Dialog.Trigger;
+export const SheetClose = Dialog.Close;
+export const SheetTitle = Dialog.Title;
+export const SheetDescription = Dialog.Description;
+export const SheetContent = React.forwardRef<React.ElementRef<typeof Dialog.Content>, React.ComponentPropsWithoutRef<typeof Dialog.Content>>(({ className, children, ...props }, ref) => <Dialog.Portal><Dialog.Overlay className="sheet-overlay"/><Dialog.Content ref={ref} className={cn("sheet-panel", className)} {...props}>{children}</Dialog.Content></Dialog.Portal>);
+SheetContent.displayName = "SheetContent";

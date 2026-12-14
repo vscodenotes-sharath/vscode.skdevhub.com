@@ -1,0 +1,40 @@
+/* React/Radix integration */
+.dashboard{--side:272px}
+.dashboard.collapsed{--side:64px}
+.sheet-panel{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);z-index:51;background:var(--sidebar);display:flex;flex-direction:column;box-shadow:12px 0 45px #0008}
+.sheet-panel .drawer-close{display:inline-grid}
+.sheet-overlay{position:fixed;inset:0;background:#0009;z-index:50}
+.sheet-panel .nav{flex:1;overflow:auto}
+.sheet-panel .brand-copy{display:block}
+.sheet-panel .navitem{min-height:42px}
+.sheet-panel .navtitle,.sheet-panel .count,.sheet-panel .navlabel,.sheet-panel .side-foot div{display:revert}
+.sheet-panel .navitem{justify-content:flex-start}
+.coming-soon{padding:52px 20px;text-align:center;display:grid;justify-items:center;gap:14px}
+.coming-soon .soon-icon{display:grid;place-items:center;width:58px;height:58px;border:1px solid #0078d450;border-radius:14px;background:#0078d426;color:var(--accent)}
+.soon-icon svg{width:28px;height:28px}
+.coming-soon h3{font-size:24px}
+.coming-soon p{max-width:420px;color:var(--muted)}
+.tooltip-content{z-index:80;background:#fafafa;color:#18181b;padding:6px 9px;border-radius:6px;font-size:12px;max-width:240px}
+.dashboard .resize{display:block}
+.dashboard.collapsed .resize{display:none}
+.demo-img{object-fit:contain}
+.demo-content[data-state=closed]{display:none}
+.search input{min-width:0}
+.stat{overflow-wrap:anywhere}
+.top-search{cursor:pointer}
+.card-top>*{min-width:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.dashboard .sidebar{width:var(--side)}
+.dashboard .shell{margin-left:var(--side)}
+@media(max-width:1023px){.dashboard .sidebar{display:none}
+.dashboard .shell{margin-left:0}
+.dashboard .resize{display:none}
+}
+
+
+.dashboard .search .clear{display:block}
+.dashboard .card-info>div{min-width:0;overflow-wrap:anywhere}
+.dashboard .pagebuttons .btn{max-width:48%;overflow-wrap:anywhere}
+.dashboard .iconbtn{padding:0}
+.sheet-panel .iconbtn{padding:0}
+.dashboard .top-search:focus-visible{outline:2px solid var(--primary)}

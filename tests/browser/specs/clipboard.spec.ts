@@ -1,0 +1,2 @@
+import {test,expect} from '@playwright/test';
+test('copy keys and show feedback',async({page,context})=>{await context.grantPermissions(['clipboard-read','clipboard-write']);await page.goto('./');await page.getByRole('button',{name:'Copy Reopen last closed tab'}).click();await expect(page.getByRole('button',{name:'Copy Reopen last closed tab'})).toHaveText('Copied');expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe('⌘ ⇧ T');});

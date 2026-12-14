@@ -1,0 +1,3 @@
+# Deploy to GitHub Pages
+
+Install using Node.js 22 and `npm install`. Commit the generated `package-lock.json`. Run `npm test`, `npm run build`, `npm run verify:export` and the Playwright suite locally. For repository hosting set `NEXT_PUBLIC_BASE_PATH=/repo-name` for the build and static preview/tests. For root or custom domain leave it empty. GitHub Pages source must be GitHub Actions; the included workflow configures the correct base path, installs dependencies, tests, generates `out/`, verifies it, and deploys only after all checks pass. The workflow falls back to npm install if no lockfile exists and uses npm ci once one is committed.

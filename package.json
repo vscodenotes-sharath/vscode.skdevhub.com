@@ -1,0 +1,40 @@
+{
+  "name": "vscode",
+  "version": "4.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "node scripts/serve-static.mjs",
+    "lint": "eslint src next.config.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test tests/unit/*.test.cjs",
+    "verify:export": "node scripts/verify-export.mjs",
+    "test:e2e": "playwright test --config tests/browser/playwright.config.ts"
+  },
+  "dependencies": {
+    "next": "15.5.29",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "lucide-react": "0.468.0",
+    "@radix-ui/react-slot": "1.2.3",
+    "@radix-ui/react-dialog": "1.1.14",
+    "@radix-ui/react-collapsible": "1.1.11",
+    "@radix-ui/react-tooltip": "1.2.7",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "tailwind-merge": "2.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "15.5.29",
+    "typescript": "5.9.3",
+    "tailwindcss": "3.4.17",
+    "postcss": "8.5.6",
+    "autoprefixer": "10.4.21",
+    "@playwright/test": "1.51.1"
+  }
+}

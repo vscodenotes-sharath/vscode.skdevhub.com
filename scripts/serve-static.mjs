@@ -1,0 +1,7 @@
+import http from 'node:http';
+import {createReadStream} from 'node:fs';
+import {stat} from 'node:fs/promises';
+import path from 'node:path';
+const root=path.resolve('out'); const base=process.env.NEXT_PUBLIC_BASE_PATH||''; const port=Number(process.env.PORT||4173);
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.txt':'text/plain; charset=utf-8','.svg':'image/svg+xml','.woff2':'font/woff2','.gif':'image/gif','.png':'image/png','.webp':'image/webp'};
+http.createServer(async(req,res)=>{try{const url=new URL(req.url,'http://localhost');let p=decodeURIComponent(url.pathname);if(base && p!==base && !p.startsWith(base+'/')){res.writeHead(404).end('Outside base path');return;}p=p.slice(base.length)||'/';let f=path.resolve(root,'.'+p);if(f!==root&&!f.startsWith(root+path.sep)){res.writeHead(403).end();return;}let status=200;try{if((await stat(f)).isDirectory()) f=path.join(f,'index.html');if(!(await stat(f)).isFile())throw new Error('Not file');}catch{status=404;f=path.join(root,'404.html');}res.writeHead(status,{'Content-Type':types[path.extname(f)]||'application/octet-stream'});if(req.method==='HEAD')res.end();else createReadStream(f).on('error',()=>res.end()).pipe(res);}catch{res.writeHead(400).end('Bad request');}}).listen(port,'127.0.0.1',()=>console.log(`Static preview: http://127.0.0.1:${port}${base}/`));

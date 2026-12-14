@@ -1,0 +1,4 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const {filterShortcuts,allShortcuts}=require('../../.test-build/features/search/utils/filterShortcuts');
+test('search is case-insensitive, trimmed and cross-category',()=>{const r=filterShortcuts(' TERMINAL ');assert.ok(r.length);assert.deepEqual(r,filterShortcuts('terminal'));assert.ok(r.some(s=>s.categoryId==='panels'));});
+test('search matches keys, notes, and titles',()=>{assert.ok(filterShortcuts('⌘ ⇧ T').some(s=>s.description==='Reopen last closed tab'));assert.ok(filterShortcuts('most recently used').length);assert.ok(filterShortcuts('Debugging').every(s=>s.categoryId==='debugging'));});
+test('empty and unknown searches, stable result IDs',()=>{assert.equal(filterShortcuts(' ').length,allShortcuts.length);assert.equal(filterShortcuts('zz-no-such-shortcut-zz').length,0);assert.equal(new Set(allShortcuts.map(s=>s.id)).size,allShortcuts.length);});

@@ -1,0 +1,5 @@
+# Architecture
+
+App Router route files are thin server components. `generateStaticParams` reads the category registry, and all category pages are produced at build time. `DocsLayout` uses the persistent `SidebarProvider` plus route-keyed `DocsProvider` for search and clipboard state. Desktop sidebar resizing is local React state; tablet/mobile navigation uses a Radix Dialog-based Sheet. `ShortcutList` manages a set of expanded shortcut IDs, `ShortcutCard` renders a reusable card, and `ShortcutDemo` uses Radix Collapsible. Search and pagination use the same content registry. No runtime server APIs are needed.
+
+Shared components are under `components/ui`, `components/layout`, and `components/common`; independent feature logic and components are under `features/`. Keep content changes in `content/` and route/asset helpers in `lib/`. `dashboard.css` imports the approved base and theme styles plus React/Radix integration rules. Change colors in `dashboard-theme.css`, general layout in `dashboard-base.css` and component integration in `dashboard-components.css`. See README for editing instructions.

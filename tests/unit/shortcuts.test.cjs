@@ -1,0 +1,10 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {categories, shortcutCount} = require('../../.test-build/content/shortcuts');
+const {videoTutorials} = require('../../.test-build/content/videos/tutorials');
+const {shortcutText} = require('../../.test-build/features/shortcuts/utils/formatKeys');
+const {getCategory,getCategoryNeighbors} = require('../../.test-build/features/shortcuts/utils/getCategory');
+test('category registry has unique, safe slugs and complete entries', () => { assert.ok(categories.length); assert.equal(new Set(categories.map(c=>c.id)).size,categories.length); for(const c of categories){ assert.match(c.id,/^[a-z0-9]+(?:-[a-z0-9]+)*$/); assert.ok(c.title && c.description && c.shortcuts.length); for(const s of c.shortcuts){ assert.ok(s.description && s.keys.length); assert.ok(s.keys.every(k=>typeof k==='string' && k.length)); } } assert.equal(shortcutCount,categories.flatMap(c=>c.shortcuts).length); });
+test('original shortcuts remain accessible', () => { assert.equal(getCategory('editor-tabs').shortcuts[0].description,'Reopen last closed tab'); assert.equal(getCategory('missing'),undefined); assert.equal(shortcutText(['⌘','K','then','⌘','W']),'⌘ K then ⌘ W'); });
+test('pagination has correct boundaries',()=>{assert.equal(getCategoryNeighbors(categories[0].id).previous,undefined);assert.equal(getCategoryNeighbors(categories.at(-1).id).next,undefined);assert.equal(getCategoryNeighbors('missing').next,undefined); if(categories.length>1)assert.equal(getCategoryNeighbors(categories[0].id).next,categories[1]);});
+test('video titles unique and embed IDs valid or empty',()=>{assert.equal(new Set(videoTutorials.map(v=>v.title)).size,videoTutorials.length);for(const v of videoTutorials) {assert.ok(v.description);assert.match(v.videoId,/^(?:[A-Za-z0-9_-]{11})?$/);}});
